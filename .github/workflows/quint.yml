@@ -1,0 +1,39 @@
+name: Quint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        spec:
+          - 01_hello_world
+          - 02_hello_counter
+          - 03_hello_languages
+          - 04_hello_map
+          - 05_hello_toggle
+          - 06_hello_list
+          - 07_hello_pure
+          - 08_hello_records
+          - 09_hello_sum_type
+          - 10_hello_mailbox
+    name: ${{ matrix.spec }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npx quint typecheck specs/${{ matrix.spec }}.qnt
+      - name: Test
+        run: npx quint test specs/${{ matrix.spec }}.qnt
+      - name: Simulate and check invariant
+        run: npx quint run --invariant=inv --max-samples=1000 --max-steps=20 --verbosity=1 specs/${{ matrix.spec }}.qnt
