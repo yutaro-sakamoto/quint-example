@@ -5,6 +5,7 @@
     "check": "./scripts/check.sh"
   },
   "description": "Ten Hello World specifications in Quint",
+  "license": "MIT",
   "devDependencies": {
     "@informalsystems/quint": "^0.35.0"
   },
