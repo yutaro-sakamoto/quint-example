@@ -7,7 +7,8 @@ module bank {
         balances' = balances.setBy(account, curr => curr + amount)
     }
 
-    action withdraw(account, amount) = {
+    action withdraw(account, amount) = all {
+        balances.get(account) >= amount,
         balances' = balances.setBy(account, curr => curr - amount)
     }
 
