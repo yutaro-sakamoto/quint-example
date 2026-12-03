@@ -6,4 +6,61 @@ module BinSearch {
     val MAX_UINT = 2^INT_WIDTH
     val MAX_INT = 2^(INT_WIDTH - 1) - 1
     val MIN_INT = -2^(INT_WIDTH - 1)
+
+    var low: int
+    var high: int
+
+    var isTerminated: bool
+    var returnValue: int
+    var nSteps: int
+
+    pure def add(i, j) =
+        val res = i + j
+        if (MIN_INT <= res and res <= MAX_INT)
+            res
+        else
+            val wrapped = res % MAX_UINT
+            if (wrapped <= MAX_INT)
+                wrapped
+            else
+                -(MAX_UINT - wrapped)
+    
+    action init = all {
+        low' = 0,
+        high' = length(INPUT_SEQ) - 1,
+        isTerminated' = false,
+        returnValue' = 0,
+        nSteps' = 0,
+    }
+
+    action LoopIteraion = all {
+        not(isTerminated),
+        low <= high,
+        nSteps' = nSteps + 1,
+        val mid = low.add(high.add(-low) / 2)
+        val midVal = INPUT_SEQ[mid + 1]
+            any {
+                all {
+                    midVal < INPUT_KEY,
+                    high' = high,
+                    low' = mid.add(1),
+                    returnValue' = returnValue,
+                    isTerminated' = isTerminated,
+                },
+                all {
+                    midVal > INPUT_KEY,
+                    high' = mid.add(-1),
+                    low' = low,
+                    returnValue' = returnValue,
+                    isTerminated' = isTerminated,
+                },
+                all {
+                    midVal == INPUT_KEY,
+                    high' = high,
+                    low' = low,
+                    returnValue' = mid,
+                    isTerminated' = true,
+                }
+            }
+    }
 }
