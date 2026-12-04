@@ -63,4 +63,14 @@ module BinSearch {
                 }
             }
     }
+
+    action LoopExit = all {
+        not(isTerminated),
+        low > high,
+        isTerminated' = true,
+        returnValue' = -(low + 1),
+        low' = low,
+        high' = high,
+        nSteps' = nSteps,
+    }
 }
