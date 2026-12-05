@@ -73,4 +73,13 @@ module BinSearch {
         high' = high,
         nSteps' = nSteps,
     }
+
+    action StutterOnTermination = all {
+        isTerminated,
+        low' = low,
+        high' = high,
+        returnValue' = returnValue,
+        isTerminated' = isTerminated,
+        nSteps' = nSteps,
+    }
 }
