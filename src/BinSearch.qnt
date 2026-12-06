@@ -33,7 +33,7 @@ module BinSearch {
         nSteps' = 0,
     }
 
-    action LoopIteraion = all {
+    action LoopIteration = all {
         not(isTerminated),
         low <= high,
         nSteps' = nSteps + 1,
@@ -81,5 +81,11 @@ module BinSearch {
         returnValue' = returnValue,
         isTerminated' = isTerminated,
         nSteps' = nSteps,
+    }
+
+    action step = any {
+        LoopIteration,
+        LoopExit,
+        StutterOnTermination,
     }
 }
