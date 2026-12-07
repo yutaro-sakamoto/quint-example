@@ -88,4 +88,10 @@ module BinSearch {
         LoopExit,
         StutterOnTermination,
     }
+
+    pure val InputIsSorted =
+        INPUT_SEQ.indices().forall(i =>
+            INPUT_SEQ.indices().contains(i + 1)
+                implies (INPUT_SEQ[i] <= INPUT_SEQ[i + 1])
+        )
 }
