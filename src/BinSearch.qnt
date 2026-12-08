@@ -94,4 +94,37 @@ module BinSearch {
             INPUT_SEQ.indices().contains(i + 1)
                 implies (INPUT_SEQ[i] <= INPUT_SEQ[i + 1])
         )
+    
+    val ReturnValueIsCorrect =
+        val MatchingIndices =
+            INPUT_SEQ.indices().filter(i => INPUT_SEQ[i] == INPUT_KEY)
+        if (MatchingIndices != Set())
+            MatchingIndices.contains(returnValue + 1)
+        else
+            returnValue < 0
+    
+    invariant Postcondition =
+        isTerminated implies ReturnValueIsCorrect
+    
+    invariant PostconditionSorted =
+        isTerminated implies (not(InputIsSorted) or ReturnValueIsCorrect)
+    
+    invariant Termination =
+        (nSteps >= INT_WIDTH) implies isTerminated
+    
+    temporal Progress =
+        not(next(isTerminated)) implies (next(low) > low or next(high) < high)
+
+    invariant IsBounds =
+        val mid = low.iadd(high.iadd(-low) / 2)
+        { not(isTerminated) implies
+            ((low <= high) implies INPUT_SEQ.indices().contains(mid + 1))}
+}
+
+module BinSearch10 {
+    import BinSearch(
+        INPUT_SEQ=[1,2,3,4,5,6,7,8,9,10,33],
+        INPUT_KEY=7,
+        INT_WIDTH=16,
+    ).*
 }
